@@ -1,6 +1,5 @@
 import { motion, useReducedMotion } from 'framer-motion'
 import { Hand, Heart, Sparkles, Leaf, Zap, ShieldCheck, Ban, CircleOff } from 'lucide-react'
-import SectionHeading from '../ui/SectionHeading'
 import { fadeUp, staggerContainer, viewportOnce } from '../../hooks/useScrollAnimation'
 
 export const benefits = [
@@ -43,11 +42,24 @@ export default function Benefits() {
   return (
     <section className="section-pad relative bg-cream-100">
       <div className="container-graab">
-        <SectionHeading
-          eyebrow="Why GRAAB"
-          title="Good for your gut. Good, period."
-          description="Every bottle is brewed to deliver real benefits — not just a nice label."
-        />
+        <motion.div
+          variants={fadeUp}
+          initial="hidden"
+          whileInView="show"
+          viewport={viewportOnce}
+          className="max-w-3xl"
+        >
+          <span className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 font-body text-xs font-bold uppercase tracking-[0.18em] text-forest-600 shadow-soft">
+            <span className="h-2 w-2 rounded-full bg-coral" />
+            Why GRAAB
+          </span>
+          <h2 className="mt-5 font-display text-display-md font-bold tracking-tight text-ink text-balance">
+            Good for your gut. <span className="text-coral-700">Good, period.</span>
+          </h2>
+          <p className="mt-4 max-w-2xl font-body text-base leading-relaxed text-ink/70 sm:text-lg">
+            Every bottle is brewed to deliver real benefits — not just a nice label.
+          </p>
+        </motion.div>
 
         <motion.div
           variants={staggerContainer(0.08)}
@@ -70,8 +82,8 @@ export default function Benefits() {
                   <Icon size={22} />
                 </span>
                 <div>
-                  <h3 className={`font-heading text-base font-semibold text-ink transition-colors ${palette.text}`}>{title}</h3>
-                  <p className={`mt-1 text-sm leading-relaxed text-ink/70 transition-colors ${palette.text}`}>{desc}</p>
+                  <h3 className={`font-display text-lg font-bold tracking-tight text-ink transition-colors ${palette.text}`}>{title}</h3>
+                  <p className={`mt-2 font-body text-sm leading-relaxed tracking-[0.01em] text-ink/70 transition-colors ${palette.text}`}>{desc}</p>
                 </div>
               </motion.div>
             )
