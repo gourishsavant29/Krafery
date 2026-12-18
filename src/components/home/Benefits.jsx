@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion'
+import { motion, useReducedMotion } from 'framer-motion'
 import { Hand, Heart, Sparkles, Leaf, Zap, ShieldCheck, Ban, CircleOff } from 'lucide-react'
 import SectionHeading from '../ui/SectionHeading'
 import { fadeUp, staggerContainer, viewportOnce } from '../../hooks/useScrollAnimation'
@@ -15,6 +15,8 @@ export const benefits = [
 ]
 
 export default function Benefits() {
+  const reducedMotion = useReducedMotion()
+
   return (
     <section className="section-pad relative bg-cream-100">
       <div className="container-graab">
@@ -35,15 +37,15 @@ export default function Benefits() {
             <motion.div
               key={title}
               variants={fadeUp}
-              whileHover={{ y: -6 }}
-              className="group flex flex-col gap-4 rounded-3xl bg-white p-6 shadow-soft transition-shadow hover:shadow-lift"
+              whileHover={reducedMotion ? undefined : { y: -6 }}
+              className="group flex flex-col gap-4 rounded-3xl bg-white p-6 shadow-soft transition-all duration-300 hover:bg-coral hover:shadow-lift"
             >
-              <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-forest-50 text-forest-500 transition-colors group-hover:bg-coral group-hover:text-white">
+              <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-forest-50 text-forest-500 transition-colors group-hover:bg-white group-hover:text-coral-700">
                 <Icon size={22} />
               </span>
               <div>
                 <h3 className="font-heading text-base font-semibold text-ink">{title}</h3>
-                <p className="mt-1 text-sm leading-relaxed text-ink/60">{desc}</p>
+                <p className="mt-1 text-sm leading-relaxed text-ink/70 transition-colors group-hover:text-ink">{desc}</p>
               </div>
             </motion.div>
           ))}
