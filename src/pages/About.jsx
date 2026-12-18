@@ -58,40 +58,6 @@ export default function About() {
         </div>
       </section>
 
-      <section className="section-pad">
-        <div className="container-graab grid gap-14 lg:grid-cols-2">
-          <motion.div variants={fadeUp} initial="hidden" whileInView="show" viewport={viewportOnce} className="flex flex-col gap-5">
-            <h2 className="font-heading text-3xl font-bold text-ink">Who we are</h2>
-            <p className="text-base leading-relaxed text-ink/70">
-              Krafery Beverages was started with a simple frustration: most "healthy" drinks on
-              Indian shelves are anything but. GRAAB is our answer — a kombucha brand built
-              around organic tea, live cultures, and real fruit, brewed the way fermentation
-              was always meant to be done: slowly, and honestly.
-            </p>
-            <p className="text-base leading-relaxed text-ink/70">
-              We work hands-on across every part of the process — sourcing, brewing, bottling,
-              and design — because a craft product deserves a team that actually cares about
-              the craft.
-            </p>
-          </motion.div>
-          <motion.div variants={fadeUp} initial="hidden" whileInView="show" viewport={viewportOnce} className="flex flex-col gap-5">
-            <h2 className="font-heading text-3xl font-bold text-ink">What we stand for</h2>
-            <ul className="flex flex-col gap-4">
-              {[
-                'Organic ingredients, sourced with intent',
-                'Small batches — never mass-produced',
-                'Live cultures in every single bottle',
-                'Honest labels — no hidden sugars, no shortcuts',
-              ].map((item) => (
-                <li key={item} className="flex items-start gap-3 text-base text-ink/75">
-                  <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-coral" />
-                  {item}
-                </li>
-              ))}
-            </ul>
-          </motion.div>
-        </div>
-      </section>
     </>
   )
 }

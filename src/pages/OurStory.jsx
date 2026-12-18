@@ -1,4 +1,5 @@
 import { motion } from 'framer-motion'
+import { BadgeCheck, Leaf, Sparkles, Sprout } from 'lucide-react'
 import SEO from '../components/layout/SEO'
 import SectionHeading from '../components/ui/SectionHeading'
 import OrganicBlob from '../components/ui/OrganicBlob'
@@ -12,11 +13,11 @@ const pillars = [
   },
   {
     title: 'Naturally fizzy',
-    desc: 'Every bubble comes from live fermentation. No added CO\u2082, no shortcuts to carbonation.',
+    desc: 'Every bubble comes from live fermentation. No added CO₂, no shortcuts to carbonation.',
   },
   {
     title: 'Real ingredients',
-    desc: 'Organic tea, real fruit, real botanicals. If it isn\u2019t something you\u2019d recognise, it isn\u2019t in the bottle.',
+    desc: 'Organic tea, real fruit, real botanicals. If it isn’t something you’d recognise, it isn’t in the bottle.',
   },
   {
     title: 'Real people',
@@ -26,6 +27,13 @@ const pillars = [
     title: 'Real impact',
     desc: 'Better gut health, honest labels, and a supply chain we can trace back to the source.',
   },
+]
+
+const values = [
+  { icon: Leaf, title: 'Organic ingredients', detail: 'Sourced with intent.' },
+  { icon: Sprout, title: 'Small batches', detail: 'Never mass-produced.' },
+  { icon: Sparkles, title: 'Live cultures', detail: 'In every single bottle.' },
+  { icon: BadgeCheck, title: 'Honest labels', detail: 'No hidden sugars. No shortcuts.' },
 ]
 
 export default function OurStory() {
@@ -123,7 +131,6 @@ Krafery — Crafted for Life.
       <section className="section-pad">
         <div className="container-graab">
           <SectionHeading eyebrow="What We Stand For" title="Five things we never compromise on" align="center" />
-
           <motion.div
             variants={staggerContainer(0.1)}
             initial="hidden"
@@ -131,18 +138,87 @@ Krafery — Crafted for Life.
             viewport={viewportOnce}
             className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-5"
           >
-            {pillars.map((p, i) => (
-              <motion.div
-                key={p.title}
+            {pillars.map((pillar, index) => (
+              <motion.article
+                key={pillar.title}
                 variants={fadeUp}
                 className="flex flex-col gap-3 rounded-3xl bg-white p-6 shadow-soft"
               >
-                <span className="font-display text-sm font-bold text-coral">0{i + 1}</span>
-                <h3 className="font-heading text-lg font-semibold text-ink">{p.title}</h3>
-                <p className="text-sm leading-relaxed text-ink/60">{p.desc}</p>
-              </motion.div>
+                <span className="font-display text-sm font-bold text-coral">0{index + 1}</span>
+                <h3 className="font-heading text-lg font-semibold text-ink">{pillar.title}</h3>
+                <p className="text-sm leading-relaxed text-ink/60">{pillar.desc}</p>
+              </motion.article>
             ))}
           </motion.div>
+        </div>
+      </section>
+
+      <section className="section-pad relative overflow-hidden">
+        <OrganicBlob color="#FF6E63" size={390} className="-right-40 top-12" opacity={0.1} />
+        <div className="container-graab">
+          <div className="relative grid items-center gap-12 lg:grid-cols-[1fr_0.95fr]">
+            <motion.div
+              variants={fadeUp}
+              initial="hidden"
+              whileInView="show"
+              viewport={viewportOnce}
+              className="flex flex-col gap-5"
+            >
+              <span className="eyebrow">
+                <span className="h-1.5 w-1.5 rounded-full bg-coral" /> The GRAAB way
+              </span>
+              <h2 className="font-heading text-display-md font-bold text-balance text-ink">
+                Who we are — and what we stand for.
+              </h2>
+              <p className="text-base leading-relaxed text-ink/75 sm:text-lg">
+                Krafery Beverages was started with a simple frustration: most “healthy” drinks on
+                Indian shelves are anything but. GRAAB is our answer — a kombucha brand built around
+                organic tea, live cultures, and real fruit, brewed slowly and honestly.
+              </p>
+              <p className="text-base leading-relaxed text-ink/75 sm:text-lg">
+                We work hands-on across sourcing, brewing, bottling, and design. A craft product
+                deserves a team that actually cares about the craft.
+              </p>
+              <p className="mt-2 border-l-4 border-coral pl-4 font-heading text-lg font-bold text-forest-600">
+                Thoughtful ingredients. No shortcuts. That’s the whole idea.
+              </p>
+            </motion.div>
+
+            <motion.div
+              variants={staggerContainer(0.1)}
+              initial="hidden"
+              whileInView="show"
+              viewport={viewportOnce}
+              className="grid gap-4 sm:grid-cols-2"
+            >
+              {values.map(({ icon: Icon, title, detail }, index) => (
+                <motion.article
+                  key={title}
+                  variants={fadeUp}
+                  className={`relative flex min-h-48 flex-col justify-between overflow-hidden rounded-[1.75rem] p-6 shadow-soft ${
+                    index % 2 === 0 ? 'bg-forest-900 text-cream-50' : 'bg-golden-100 text-ink'
+                  }`}
+                >
+                  <span className={`flex h-12 w-12 items-center justify-center rounded-full ${
+                    index % 2 === 0 ? 'bg-cream-50/15 text-golden-400' : 'bg-white text-forest-600'
+                  }`}>
+                    <Icon size={22} aria-hidden="true" />
+                  </span>
+                  <div className="mt-8">
+                    <h3 className="font-heading text-lg font-bold">{title}</h3>
+                    <p className={`mt-1 text-sm ${index % 2 === 0 ? 'text-cream-50/75' : 'text-ink/70'}`}>
+                      {detail}
+                    </p>
+                  </div>
+                  <span className={`absolute -right-4 -top-7 font-display text-7xl font-black opacity-10 ${
+                    index % 2 === 0 ? 'text-cream-50' : 'text-forest-900'
+                  }`} aria-hidden="true">
+                    0{index + 1}
+                  </span>
+                </motion.article>
+              ))}
+            </motion.div>
+          </div>
         </div>
       </section>
 
