@@ -1,15 +1,31 @@
 import { motion } from 'framer-motion'
-import { Apple, ArrowRight, Leaf, Sparkles } from 'lucide-react'
 import SEO from '../components/layout/SEO'
 import SectionHeading from '../components/ui/SectionHeading'
 import OrganicBlob from '../components/ui/OrganicBlob'
 import Button from '../components/ui/Button'
 import { fadeUp, staggerContainer, viewportOnce } from '../hooks/useScrollAnimation'
 
-const storyBeats = [
-  { icon: Apple, title: 'Real fruits' },
-  { icon: Leaf, title: 'Botanicals' },
-  { icon: Sparkles, title: 'Live cultures' },
+const pillars = [
+  {
+    title: 'Small batches',
+    desc: 'We brew in volumes we can actually taste-test and stand behind — never scaled past what we can vouch for.',
+  },
+  {
+    title: 'Naturally fizzy',
+    desc: 'Every bubble comes from live fermentation. No added CO\u2082, no shortcuts to carbonation.',
+  },
+  {
+    title: 'Real ingredients',
+    desc: 'Organic tea, real fruit, real botanicals. If it isn\u2019t something you\u2019d recognise, it isn\u2019t in the bottle.',
+  },
+  {
+    title: 'Real people',
+    desc: 'A small, hands-on team in Bengaluru — sourcing, brewing, bottling, and tasting every batch ourselves.',
+  },
+  {
+    title: 'Real impact',
+    desc: 'Better gut health, honest labels, and a supply chain we can trace back to the source.',
+  },
 ]
 
 export default function OurStory() {
@@ -17,7 +33,7 @@ export default function OurStory() {
     <>
       <SEO
         title="Our Story"
-        description="The Krafery story: great food, better drinking choices, and GRAAB Kombucha made with real fruits, botanicals, and live cultures."
+        description="At GRAAB Kombucha we believe good health starts with what's real. Discover the story behind Krafery Beverages and our small-batch kombucha."
         path="/our-story"
       />
 
@@ -34,19 +50,14 @@ export default function OurStory() {
             <span className="eyebrow justify-center">
               <span className="h-1.5 w-1.5 rounded-full bg-coral" /> Our Story
             </span>
-            <h1 className="mt-4 font-heading text-display-lg font-black text-balance text-ink">
-              Good Vibes.<br />
-              <span className="text-coral">Better Sips.</span>
+            <h1 className="mt-4 font-heading text-display-lg font-bold text-balance text-ink">
+              Good health starts with what&rsquo;s real.
             </h1>
-            <p className="mx-auto mt-4 font-heading text-2xl font-bold text-forest-600">
-              That&rsquo;s Krafery!
+            <p className="mx-auto mt-6 max-w-xl text-lg leading-relaxed text-ink/70">
+              Every bottle of GRAAB is handcrafted using organic tea, SCOBY, and carefully
+              selected botanicals. We brew in small batches, because trust is built one bottle
+              at a time.
             </p>
-            <p className="mx-auto mt-5 max-w-xl text-lg font-semibold leading-relaxed text-ink/75">
-              Life is too short for boring drinks and unnecessary sugar!
-            </p>
-            <Button to="/shop" variant="primary" icon={ArrowRight} className="mt-7">
-              Find your flavour
-            </Button>
           </motion.div>
         </div>
       </section>
@@ -71,13 +82,38 @@ export default function OurStory() {
               viewport={viewportOnce}
               className="flex flex-col gap-6"
             >
-              <span className="eyebrow">Where the idea began</span>
-              <h2 className="font-heading text-3xl font-bold text-ink">
-                Great food deserves a great sip.
-              </h2>
-              <p className="text-base leading-relaxed text-ink/70 sm:text-lg">
-                Born from a chef’s passion for great food and a personal wellness journey, Krafery
-                is all about making better drinking choices without missing out on the fun.
+              <h2 className="font-heading text-3xl font-bold text-ink">How it began</h2>
+              <p className="text-base leading-relaxed text-ink/70">
+               Why I Started Krafery
+
+For years, my life revolved around food.
+
+As a chef and product developer, I spent countless hours in restaurant kitchens, tasting, creating, and celebrating food. Like many in the hospitality industry, long days often ended with a few beers. Over time, "a few" became a routine.
+
+Eventually, I started noticing the effects. I felt sluggish, my body wasn't recovering the way it used to, and I realized I was putting a lot into creating great food for others while paying less attention to my own health.
+
+That became a turning point.
+
+I wasn't looking for another sugary soft drink or a product that claimed to be healthy without delivering real value. I wanted something refreshing, enjoyable, and rooted in real ingredients.
+
+That's what led me to fermentation.
+
+The more I learned about live cultures, botanicals, fruits, herbs, and gut health, the more I realized that a drink could do more than quench thirst—it could become part of a healthier daily routine.
+
+Krafery was born from that journey.
+
+Our mission isn't to tell people to stop enjoying life. It's to give them a better choice when they reach for a drink.
+
+Every bottle is crafted with purpose—bringing together great taste, thoughtful ingredients, and functional benefits without compromising on quality.
+
+This isn't just about kombucha.
+
+It's about helping people enjoy what they drink while feeling better, one bottle at a time.
+
+Krafery — Crafted for Life.
+              </p>
+              <p className="text-base leading-relaxed text-ink/70">
+               
               </p>
             </motion.div>
           </div>
@@ -86,34 +122,25 @@ export default function OurStory() {
 
       <section className="section-pad">
         <div className="container-graab">
-          <SectionHeading
-            eyebrow="The Krafery recipe"
-            title="Wellness should taste exciting!"
-            description="That’s why GRAAB Kombucha brings together real fruits, botanicals and live cultures to create refreshing, flavour-packed sips."
-            align="center"
-          />
+          <SectionHeading eyebrow="What We Stand For" title="Five things we never compromise on" align="center" />
+
           <motion.div
             variants={staggerContainer(0.1)}
             initial="hidden"
             whileInView="show"
             viewport={viewportOnce}
-            className="mt-12 grid gap-5 md:grid-cols-3"
+            className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-5"
           >
-            {storyBeats.map(({ icon: Icon, title }, index) => (
-              <motion.article
-                key={title}
+            {pillars.map((p, i) => (
+              <motion.div
+                key={p.title}
                 variants={fadeUp}
-                className={`flex min-h-48 flex-col items-center justify-center rounded-[2rem] p-7 text-center shadow-soft ${
-                  index === 1 ? 'bg-forest-900 text-cream-50' : 'bg-white text-ink'
-                }`}
+                className="flex flex-col gap-3 rounded-3xl bg-white p-6 shadow-soft"
               >
-                <span className={`flex h-14 w-14 items-center justify-center rounded-full ${
-                  index === 1 ? 'bg-cream-50/15 text-golden-400' : 'bg-golden-100 text-forest-600'
-                }`}>
-                  <Icon size={25} aria-hidden="true" />
-                </span>
-                <h3 className="mt-5 font-heading text-xl font-bold">{title}</h3>
-              </motion.article>
+                <span className="font-display text-sm font-bold text-coral">0{i + 1}</span>
+                <h3 className="font-heading text-lg font-semibold text-ink">{p.title}</h3>
+                <p className="text-sm leading-relaxed text-ink/60">{p.desc}</p>
+              </motion.div>
             ))}
           </motion.div>
         </div>
@@ -121,14 +148,10 @@ export default function OurStory() {
 
       <section className="section-pad bg-forest-900 text-cream-50">
         <div className="container-graab flex flex-col items-center gap-6 text-center">
-          <p className="max-w-3xl font-heading text-display-md font-bold text-balance">
-            No boring routines. No compromising on taste. Just feel-good sipping, crafted for life.
-          </p>
-          <h2 className="font-heading text-2xl font-bold">Ready to sip smarter?</h2>
-          <Button to="/shop" variant="primary" icon={ArrowRight}>
-            Find your flavour. Feel the vibe!
+          <h2 className="font-heading text-display-md font-bold text-balance">Taste the difference real makes.</h2>
+          <Button to="/shop" variant="primary">
+            Shop the lineup
           </Button>
-          <p className="text-sm font-semibold text-cream-50/70">Krafery – Crafted for Life.</p>
         </div>
       </section>
     </>

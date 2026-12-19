@@ -54,10 +54,10 @@ graab-kombucha/
 │   │   │                        # ScrollToTop, SEO
 │   │   ├── ui/                  # Button, ProductCard, SectionHeading,
 │   │   │                        # Testimonials, Newsletter, OrganicBlob, BubbleField
-│   │   └── home/                # Hero, Benefits, WhyKombucha, BrewingTimeline,
+│   │   └── home/                # Hero, Benefits, WhyKombucha,
 │   │                             # BrandStory, FeaturedProducts, NewsletterCTA…
 │   ├── pages/                   # Home, About, Shop, ProductDetails, OurStory,
-│   │                             # Benefits, BrewingProcess, FAQ, Contact, NotFound
+│   │                             # Benefits, FAQ, Contact, NotFound
 │   ├── data/                    # products.js, testimonials.js, faq.js
 │   ├── hooks/                   # useScrollAnimation (Framer Motion variants),
 │   │                             # useLockBodyScroll
@@ -92,7 +92,6 @@ graab-kombucha/
 | `/shop/:slug`                | Product Details (browsing only) |
 | `/our-story`                 | Our Story         |
 | `/benefits`                   | Benefits          |
-| `/brewing-process`            | Brewing Process   |
 | `/faq`                        | FAQ               |
 | `/contact`                    | Contact           |
 | `*`                            | 404               |

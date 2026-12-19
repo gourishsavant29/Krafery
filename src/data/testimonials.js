@@ -5,7 +5,7 @@ export const testimonials = [
     location: 'Indiranagar, Bengaluru',
     rating: 5,
     quote:
-      'The Pineapple & Kaffir Leaves bottle tastes nothing like the mass-market kombuchas I\u2019ve tried. Genuinely crisp, not overly sweet, and I can feel the difference after my morning run.',
+      'The Pineapple -Makrut bottle tastes nothing like the mass-market kombuchas I\u2019ve tried. Genuinely crisp, not overly sweet, and I can feel the difference after my morning run.',
     avatar: '/images/testimonials/avatar-1.png',
   },
   {
@@ -14,7 +14,7 @@ export const testimonials = [
     location: 'Koramangala, Bengaluru',
     rating: 5,
     quote:
-      'Hibiscus & Pomegranate is now a permanent fixture in my fridge. Small-batch, honest ingredients, and it actually shows on the label.',
+      'Hibiscus- Apple is now a permanent fixture in my fridge. Small-batch, honest ingredients, and it actually shows on the label.',
     avatar: '/images/testimonials/avatar-2.png',
   },
   {

@@ -3,8 +3,11 @@ import { Instagram, Facebook, Mail, Phone, MapPin } from 'lucide-react'
 import Newsletter from '../ui/Newsletter'
 
 const shopLinks = [
-  { label: 'Pineapple & Kaffir Leaves', to: '/shop/pineapple-kaffir-leaves' },
-  { label: 'Hibiscus & Pomegranate', to: '/shop/hibiscus-pomegranate' },
+  { label: 'Pineapple -Makrut', to: '/shop/pineapple-makrut' },
+  { label: 'Hibiscus- Apple', to: '/shop/hibiscus-apple' },
+  { label: 'Gongura-Lemongrass', to: '/shop/gongura-lemongrass' },
+  { label: 'Bluepea-Lemon', to: '/shop/bluepea-lemon' },
+  { label: 'PassionFruit', to: '/shop/passionfruit' },
   { label: 'All Products', to: '/shop' },
 ]
 
@@ -12,7 +15,6 @@ const companyLinks = [
   { label: 'About Us', to: '/about' },
   { label: 'Our Story', to: '/our-story' },
   { label: 'Benefits', to: '/benefits' },
-  { label: 'Brewing Process', to: '/brewing-process' },
   { label: 'FAQ', to: '/faq' },
   { label: 'Contact', to: '/contact' },
 ]

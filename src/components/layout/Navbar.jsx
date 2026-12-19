@@ -1,15 +1,15 @@
 import { useEffect, useState } from 'react'
 import { NavLink, Link } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
-import { Menu, X } from 'lucide-react'
+import { Menu, ShoppingCart, X } from 'lucide-react'
 import { useLockBodyScroll } from '../../hooks/useLockBodyScroll'
+import { useCart } from '../../context/CartContext'
 
 const links = [
   { label: 'Home', to: '/' },
   { label: 'Shop', to: '/shop' },
   { label: 'Our Story', to: '/our-story' },
   { label: 'Benefits', to: '/benefits' },
-  { label: 'Brewing Process', to: '/brewing-process' },
   { label: 'About', to: '/about' },
   { label: 'FAQ', to: '/faq' },
   { label: 'Contact', to: '/contact' },
@@ -18,6 +18,7 @@ const links = [
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
+  const { itemCount } = useCart()
 
   useLockBodyScroll(menuOpen)
 
@@ -65,6 +66,19 @@ export default function Navbar() {
             </nav>
 
             <div className="flex items-center gap-2">
+              <Link
+                to="/cart"
+                aria-label={`Shopping cart, ${itemCount} items`}
+                title="Shopping cart"
+                className="relative flex h-10 w-10 items-center justify-center rounded-full text-ink transition-colors hover:bg-ink/5"
+              >
+                <ShoppingCart size={20} />
+                {itemCount > 0 && (
+                  <span className="absolute -right-0.5 -top-0.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-coral px-1 text-[10px] font-bold text-white">
+                    {itemCount}
+                  </span>
+                )}
+              </Link>
               <button
                 type="button"
                 onClick={() => setMenuOpen((v) => !v)}

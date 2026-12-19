@@ -1,9 +1,9 @@
-import { useState } from 'react'
 import { useParams, Link, Navigate } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import { ShieldCheck, Leaf, Sparkles } from 'lucide-react'
 import SEO from '../components/layout/SEO'
 import ProductCard from '../components/ui/ProductCard'
+import AddToCartButton from '../components/ui/AddToCartButton'
 import OrganicBlob from '../components/ui/OrganicBlob'
 import { getProductBySlug, products } from '../data/products'
 import { fadeUp, viewportOnce } from '../hooks/useScrollAnimation'
@@ -11,7 +11,6 @@ import { fadeUp, viewportOnce } from '../hooks/useScrollAnimation'
 export default function ProductDetails() {
   const { slug } = useParams()
   const product = getProductBySlug(slug)
-  const [activeImage, setActiveImage] = useState(0)
 
   if (!product) return <Navigate to="/404" replace />
 
@@ -30,36 +29,41 @@ export default function ProductDetails() {
             <span className="text-ink">{product.name}</span>
           </nav>
 
-          <div className="grid gap-12 lg:grid-cols-2 lg:gap-16">
-            {/* Gallery */}
-            <motion.div variants={fadeUp} initial="hidden" animate="show" className="flex flex-col gap-4">
-              <div className="relative aspect-square overflow-hidden rounded-[2.5rem] bg-cream-100">
-                <div
-                  className="absolute inset-0 opacity-40 blur-3xl"
-                  style={{ background: `radial-gradient(circle at 50% 40%, ${product.color}, transparent 65%)` }}
-                />
+          <div
+            className={`mx-auto ${
+              product.image
+                ? 'grid max-w-6xl items-start gap-10 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]'
+                : 'max-w-3xl'
+            }`}
+          >
+            {product.image && (
+              <motion.div
+                variants={fadeUp}
+                initial="hidden"
+                animate="show"
+                className="overflow-hidden rounded-[2rem] bg-white p-3 shadow-soft"
+              >
                 <img
-                  src={product.gallery[activeImage]}
-                  alt={`GRAAB ${product.name} bottle`}
-                  className="relative z-10 h-full w-full object-contain p-12"
+                  src={product.image}
+                  alt={product.imageAlt || `${product.name} product`}
+                  style={{ objectPosition: product.imagePosition || 'center' }}
+                  className="aspect-[3/4] w-full rounded-[1.4rem] object-cover"
                 />
-              </div>
-              <div className="flex gap-3">
-                {product.gallery.map((img, i) => (
-                  <button
-                    key={img}
-                    onClick={() => setActiveImage(i)}
-                    aria-label={`View image ${i + 1}`}
-                    className={`h-20 w-20 shrink-0 overflow-hidden rounded-2xl bg-cream-100 ring-2 transition-all ${
-                      activeImage === i ? 'ring-coral' : 'ring-transparent opacity-70 hover:opacity-100'
-                    }`}
-                  >
-                    <img src={img} alt="" className="h-full w-full object-contain p-2" />
-                  </button>
-                ))}
-              </div>
-            </motion.div>
-
+                {product.gallery?.length > 0 && (
+                  <div className="mt-3 grid grid-cols-2 gap-3">
+                    {product.gallery.map((image) => (
+                      <img
+                        key={image.src}
+                        src={image.src}
+                        alt={image.alt}
+                        loading="lazy"
+                        className="aspect-[4/3] w-full rounded-xl object-cover"
+                      />
+                    ))}
+                  </div>
+                )}
+              </motion.div>
+            )}
             {/* Details */}
             <motion.div
               variants={fadeUp}
@@ -91,6 +95,8 @@ export default function ProductDetails() {
                 </span>
               </div>
 
+              <AddToCartButton product={product} />
+
               <div className="grid grid-cols-1 gap-3 border-t border-ink/10 pt-6 sm:grid-cols-3">
                 {[
                   { icon: Leaf, label: 'Organic & natural' },
@@ -118,28 +124,6 @@ export default function ProductDetails() {
                 </div>
               </div>
 
-              {/* Nutrition */}
-              <div className="border-t border-ink/10 pt-6">
-                <h3 className="mb-3 font-heading text-sm font-semibold uppercase tracking-wide text-ink/50">
-                  Nutrition &mdash; {product.nutrition.serving}
-                </h3>
-                <dl className="grid grid-cols-2 gap-x-6 gap-y-2 sm:grid-cols-3">
-                  {[
-                    ['Energy', product.nutrition.energy],
-                    ['Protein', product.nutrition.protein],
-                    ['Carbohydrate', product.nutrition.carbohydrate],
-                    ['Total Sugar', product.nutrition.totalSugar],
-                    ['Added Sugar', product.nutrition.addedSugar],
-                    ['Fat', product.nutrition.fat],
-                    ['Sodium', product.nutrition.sodium],
-                  ].map(([label, value]) => (
-                    <div key={label} className="flex items-center justify-between border-b border-ink/5 py-1.5 text-sm">
-                      <dt className="text-ink/55">{label}</dt>
-                      <dd className="font-medium text-ink">{value}</dd>
-                    </div>
-                  ))}
-                </dl>
-              </div>
             </motion.div>
           </div>
         </div>

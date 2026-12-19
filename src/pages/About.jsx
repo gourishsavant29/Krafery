@@ -1,4 +1,4 @@
-import { motion } from 'framer-motion'
+import { motion, useReducedMotion } from 'framer-motion'
 import { MapPin, Users, Factory, Sprout } from 'lucide-react'
 import SEO from '../components/layout/SEO'
 import SectionHeading from '../components/ui/SectionHeading'
@@ -12,7 +12,32 @@ const stats = [
   { icon: MapPin, label: 'Delivering across', value: 'Bengaluru City' },
 ]
 
+const hoverPalettes = [
+  {
+    surface: 'hover:bg-coral-700',
+    text: 'group-hover:text-white',
+    icon: 'group-hover:bg-white group-hover:text-coral-700',
+  },
+  {
+    surface: 'hover:bg-forest-900',
+    text: 'group-hover:text-white',
+    icon: 'group-hover:bg-golden-400 group-hover:text-forest-900',
+  },
+  {
+    surface: 'hover:bg-blue-700',
+    text: 'group-hover:text-white',
+    icon: 'group-hover:bg-white group-hover:text-blue-700',
+  },
+  {
+    surface: 'hover:bg-golden-400',
+    text: 'group-hover:text-ink',
+    icon: 'group-hover:bg-ink group-hover:text-golden-400',
+  },
+]
+
 export default function About() {
+  const reducedMotion = useReducedMotion()
+
   return (
     <>
       <SEO
@@ -41,19 +66,24 @@ export default function About() {
             viewport={viewportOnce}
             className="grid grid-cols-2 gap-4 lg:grid-cols-4"
           >
-            {stats.map(({ icon: Icon, label, value }) => (
-              <motion.div
-                key={label}
-                variants={fadeUp}
-                className="flex flex-col items-center gap-3 rounded-3xl bg-white p-8 text-center shadow-soft"
-              >
-                <span className="flex h-12 w-12 items-center justify-center rounded-full bg-forest-50 text-forest-500">
-                  <Icon size={22} />
-                </span>
-                <p className="text-xs font-semibold uppercase tracking-widest text-ink/40">{label}</p>
-                <p className="font-heading text-lg font-semibold text-ink">{value}</p>
-              </motion.div>
-            ))}
+            {stats.map(({ icon: Icon, label, value }, index) => {
+              const palette = hoverPalettes[index % hoverPalettes.length]
+
+              return (
+                <motion.div
+                  key={label}
+                  variants={fadeUp}
+                  whileHover={reducedMotion ? undefined : { y: -5 }}
+                  className={`group flex flex-col items-center gap-3 rounded-3xl bg-white p-8 text-center shadow-soft transition-all duration-300 hover:shadow-lift ${palette.surface}`}
+                >
+                  <span className={`flex h-12 w-12 items-center justify-center rounded-full bg-forest-50 text-forest-500 transition-colors ${palette.icon}`}>
+                    <Icon size={22} />
+                  </span>
+                  <p className={`text-xs font-semibold uppercase tracking-widest text-ink/50 transition-colors ${palette.text}`}>{label}</p>
+                  <p className={`font-display text-lg font-bold text-ink transition-colors ${palette.text}`}>{value}</p>
+                </motion.div>
+              )
+            })}
           </motion.div>
         </div>
       </section>

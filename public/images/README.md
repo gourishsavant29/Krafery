@@ -1,9 +1,7 @@
 # GRAAB Image Assets
 
-This folder holds every image the site references. All files here are
-lightweight generated **placeholders** — replace them with real bottle
-renders and product photography, keeping the same filenames (or update the
-paths in `src/data/products.js` and the relevant page/component files).
+This folder holds every image the site references. Product photography in the
+hero and product sections includes the supplied GRAAB bottle and flavour images.
 
 ## Structure
 
@@ -16,6 +14,9 @@ images/
 │   ├── graab-scoby-jars.png           → Our Story page, SCOBY/tea imagery
 │   └── graab-fermentation-tanks.png   → Brewing Process page
 ├── products/
+│   ├── graab-flavour-triptych.png     → Blue Pea-Lemon and Gongura-Lemongrass cards
+│   ├── pineapple-kaffir-new-1.png    → Pineapple-Kaffir Leaves product photo
+│   └── pineapple-kaffir-new-2.png    → Pineapple-Kaffir Leaves product gallery
 │   ├── pineapple-kaffir-bottle.png
 │   ├── pineapple-kaffir-lifestyle-1.png
 │   ├── pineapple-kaffir-lifestyle-2.png

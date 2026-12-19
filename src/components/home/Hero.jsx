@@ -1,12 +1,10 @@
-import { motion, useScroll, useTransform, AnimatePresence } from 'framer-motion'
-import { useRef, useState } from 'react'
-import { ArrowDown, Leaf, X } from 'lucide-react'
+import { motion, useScroll, useTransform } from 'framer-motion'
+import { useRef } from 'react'
+import { ArrowDown, Leaf } from 'lucide-react'
 import Button from '../ui/Button'
 import OrganicBlob from '../ui/OrganicBlob'
 import BubbleField from '../ui/BubbleField'
 
-const BOTTLE_IMG = '/images/hero/Graab bottles.png'
-  
 export default function Hero() {
   const ref = useRef(null)
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] })
@@ -15,33 +13,17 @@ export default function Hero() {
   const textY = useTransform(scrollYProgress, [0, 1], [0, -60])
   const opacity = useTransform(scrollYProgress, [0, 0.8], [1, 0])
 
-  const [isOpen, setIsOpen] = useState(false)
-
   return (
     <section
       ref={ref}
-      className="relative min-h-[90vh] overflow-hidden pb-16 pt-36 sm:pt-44"
+      className="relative overflow-hidden bg-cream-50 pb-16 pt-32 sm:pt-40"
     >
-      {/* Full background image */}
-      <motion.div style={{ y: bgY }} className="absolute inset-0">
-        <img
-          src={BOTTLE_IMG}
-          alt="GRAAB Kombucha bottles — Pineapple & Kaffir Leaves and Hibiscus & Pomegranate"
-          onClick={() => setIsOpen(true)}
-          className="h-full w-full cursor-pointer object-cover object-center"
-        />
-        {/* Scrim so the text stays readable over the photo */}
-        <div className="absolute inset-0 bg-gradient-to-r from-cream-100 via-cream-100/85 to-cream-100/20" />
-        <div className="absolute inset-0 bg-gradient-to-t from-cream-100/60 via-transparent to-transparent" />
-      </motion.div>
-
-      {/* Ambient organic backdrop, on top of the scrim for extra texture */}
       <OrganicBlob color="#F7D2A3" size={520} className="-left-40 -top-20 animate-float-slow" opacity={0.5} />
       <OrganicBlob color="#FF6E63" size={380} className="-right-32 top-40 animate-float" opacity={0.15} />
       <OrganicBlob color="#1E5A3A" size={300} className="bottom-0 left-1/3 animate-float-slow" opacity={0.1} />
       <BubbleField className="right-[8%] top-0 hidden w-40 lg:block" />
 
-      <div className="container-graab relative">
+      <div className="container-graab relative grid items-center gap-10 lg:min-h-[76vh] lg:grid-cols-[0.9fr_1.1fr] lg:gap-8">
         <motion.div style={{ y: textY, opacity }} className="flex max-w-2xl flex-col gap-7">
           <motion.span
             initial={{ opacity: 0, y: 16 }}
@@ -56,7 +38,7 @@ export default function Hero() {
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.1 }}
-            className="font-heading text-display-xl font-extrabold uppercase leading-[0.92] tracking-tight text-ink text-balance"
+            className="font-heading text-display-lg font-extrabold uppercase leading-[0.94] tracking-tight text-ink text-balance lg:text-[clamp(2.5rem,5vw,5rem)]"
           >
             Crafted by
             <br />
@@ -91,6 +73,24 @@ export default function Hero() {
             </Button>
           </motion.div>
         </motion.div>
+
+        <motion.figure
+          style={{ y: bgY }}
+          initial={{ opacity: 0, scale: 0.97 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.8, delay: 0.2 }}
+          className="relative mx-auto w-full max-w-2xl"
+        >
+          <img
+            src="/images/hero/graab-bottle-pair.png"
+            alt="GRAAB Gongura-Lemongrass and Pineapple-Kaffir Leaves kombucha bottles"
+            fetchPriority="high"
+            className="aspect-[1.3] w-full rounded-[2rem] object-cover shadow-lift sm:rounded-[2.5rem]"
+          />
+          <figcaption className="absolute bottom-4 left-4 rounded-full border border-white/60 bg-white/85 px-4 py-2 text-xs font-semibold tracking-wide text-forest-700 shadow-soft backdrop-blur sm:bottom-6 sm:left-6">
+            Small-batch brewed in Bengaluru
+          </figcaption>
+        </motion.figure>
       </div>
 
       <motion.div
@@ -101,37 +101,6 @@ export default function Hero() {
         <ArrowDown size={22} />
       </motion.div>
 
-      {/* Popup / lightbox with rotation */}
-      <AnimatePresence>
-        {isOpen && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            onClick={() => setIsOpen(false)}
-            className="fixed inset-0 z-50 flex items-center justify-center bg-ink/70 p-6 backdrop-blur-sm"
-          >
-            <button
-              onClick={() => setIsOpen(false)}
-              className="absolute right-6 top-6 rounded-full bg-white/10 p-2 text-white transition hover:bg-white/20"
-              aria-label="Close"
-            >
-              <X size={24} />
-            </button>
-
-            <motion.img
-              src={BOTTLE_IMG}
-              alt="GRAAB Kombucha bottles — Pineapple & Kaffir Leaves and Hibiscus & Pomegranate"
-              onClick={(e) => e.stopPropagation()}
-              initial={{ scale: 0.6, rotate: 0, opacity: 0 }}
-              animate={{ scale: 1, rotate: 360, opacity: 1 }}
-              exit={{ scale: 0.6, opacity: 0 }}
-              transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1] }}
-              className="max-h-[80vh] max-w-[90vw] object-contain drop-shadow-2xl"
-            />
-          </motion.div>
-        )}
-      </AnimatePresence>
     </section>
   )
 }

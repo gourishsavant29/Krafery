@@ -16,12 +16,12 @@ export default function BrandStory() {
           initial="hidden"
           whileInView="show"
           viewport={viewportOnce}
-          className="relative order-2 aspect-square lg:order-1"
+          className="relative order-2 aspect-[4/3] lg:order-1"
         >
           <div className="absolute inset-6 rounded-organic border-2 border-dashed border-forest-500/30" />
           <img
-            src="/images/hero/graab-brewing-lifestyle.png"
-            alt="GRAAB kombucha brewing process — organic tea and SCOBY"
+            src="/images/hero/graab-flavour-lineup.png"
+            alt="GRAAB Pineapple-Kaffir Leaves, Blue Pea-Lemon, and Gongura-Lemongrass kombucha lineup"
             className="relative z-10 h-full w-full rounded-blob object-cover shadow-lift"
           />
         </motion.div>

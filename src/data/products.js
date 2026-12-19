@@ -1,24 +1,23 @@
-// Placeholder image paths — replace with real bottle renders / product photography.
-// Drop matching files into src/assets/images/products/
-
 export const products = [
   {
-    id: 'pineapple-kaffir',
-    slug: 'pineapple-kaffir-leaves',
-    name: 'Pineapple & Kaffir Leaves',
+    id: 'pineapple-makrut',
+    slug: 'pineapple-makrut',
+    name: 'Pineapple -Makrut',
     tagline: 'Bright, tropical, crisp',
     shortDescription:
-      'Bright tropical pineapple blended with aromatic kaffir leaves.',
+      'Bright tropical pineapple blended with aromatic makrut lime leaves.',
     description:
-      'Bright tropical pineapple blended with aromatic kaffir leaves. Naturally fermented with live cultures for a refreshing, crisp, citrus-inspired kombucha.',
+      'Bright tropical pineapple blended with aromatic makrut lime leaves. Naturally fermented with live cultures for a refreshing, crisp, citrus-inspired kombucha.',
     size: '330ml',
     color: '#F3C245',
     accent: 'golden',
-    image: 'images/products/pineapple-kaffir.png',
+    image: '/images/products/pineapple-kaffir-new-1.png',
+    imageAlt: 'Pineapple and kaffir leaves GRAAB kombucha bottle with fresh fruit',
     gallery: [
-      'images/products/pineapple-kaffir.png',
-      'images/products/pineapple-kaffir-lifestyle-1.png',
-      'images/products/pineapple-kaffir-lifestyle-2.png',
+      {
+        src: '/images/products/pineapple-kaffir-new-2.png',
+        alt: 'Pineapple and kaffir leaves kombucha served with fresh pineapple',
+      },
     ],
     ingredients: [
       'Filtered Water',
@@ -26,7 +25,7 @@ export const products = [
       'Organic Cane Sugar',
       'SCOBY',
       'Pineapple',
-      'Kaffir Leaves',
+      'Makrut Lime Leaves',
     ],
     nutrition: {
       serving: 'Per 100 ml',
@@ -41,30 +40,26 @@ export const products = [
     tags: ['Bestseller', 'Citrus-forward'],
   },
   {
-    id: 'hibiscus-pomegranate',
-    slug: 'hibiscus-pomegranate',
-    name: 'Hibiscus & Pomegranate',
-    tagline: 'Vibrant, antioxidant-rich',
+    id: 'hibiscus-apple',
+    slug: 'hibiscus-apple',
+    name: 'Hibiscus- Apple',
+    tagline: 'Floral, crisp, refreshing',
     shortDescription:
-      'A vibrant fusion of hibiscus petals and juicy pomegranate.',
+      'A vibrant fusion of hibiscus petals and crisp apple.',
     description:
-      'A vibrant fusion of hibiscus petals and juicy pomegranate creating a refreshing antioxidant-rich kombucha.',
+      'A vibrant fusion of hibiscus petals and crisp apple, creating a refreshing, naturally fermented kombucha.',
     size: '330ml',
     color: '#FF6E63',
     accent: 'coral',
-    image: 'images/products/hibiscus-promograte.png',
-    gallery: [
-      'images/products/hibiscus-promograte.png',
-      'images/products/hibiscus-pomegranate-lifestyle-1.png',
-      'images/products/hibiscus-pomegranate-lifestyle-2.png',
-    ],
+    image: '/images/products/hibiscus-apple.jpeg',
+    imageAlt: 'Hibiscus and apple GRAAB kombucha bottle with hibiscus flower and apple',
     ingredients: [
       'Filtered Water',
       'Tea Leaves',
       'Organic Cane Sugar',
       'SCOBY',
       'Hibiscus',
-      'Pomegranate',
+      'Apple',
     ],
     nutrition: {
       serving: 'Per 100 ml',
@@ -76,7 +71,90 @@ export const products = [
       fat: '0 g',
       sodium: '8 mg',
     },
-    tags: ['New', 'Antioxidant-rich'],
+    tags: ['New', 'Floral & crisp'],
+  },
+  {
+    id: 'gongura-lemongrass',
+    slug: 'gongura-lemongrass',
+    name: 'Gongura-Lemongrass',
+    tagline: 'Tangy, aromatic, refreshing',
+    shortDescription:
+      'Tangy gongura balanced with bright, citrusy lemongrass.',
+    description:
+      'Tangy gongura balanced with bright, citrusy lemongrass and naturally fermented live cultures.',
+    size: '330ml',
+    color: '#6FAF70',
+    accent: 'forest',
+    image: '/images/products/graab-flavour-triptych.png',
+    imagePosition: '100% center',
+    imageAlt: 'Gongura and lemongrass GRAAB kombucha bottle with fresh ingredients',
+    ingredients: ['Filtered Water', 'Tea Leaves', 'Organic Cane Sugar', 'SCOBY', 'Gongura', 'Lemongrass'],
+    nutrition: {
+      serving: 'Per 100 ml',
+      energy: '18 kcal',
+      protein: '0.1 g',
+      carbohydrate: '4.5 g',
+      totalSugar: '3.8 g',
+      addedSugar: '0 g',
+      fat: '0 g',
+      sodium: '8 mg',
+    },
+    tags: ['New', 'Tangy'],
+  },
+  {
+    id: 'bluepea-lemon',
+    slug: 'bluepea-lemon',
+    name: 'Bluepea-Lemon',
+    tagline: 'Zesty, floral, bright',
+    shortDescription:
+      'Fresh lemon and blue pea flowers in a bright live-culture kombucha.',
+    description:
+      'Fresh lemon and vivid blue pea flowers come together in a bright, gently tart, naturally fermented kombucha.',
+    size: '330ml',
+    color: '#4C73D9',
+    accent: 'blue',
+    image: '/images/products/graab-flavour-triptych.png',
+    imagePosition: '50% center',
+    imageAlt: 'Blue pea and lemon GRAAB kombucha bottle with fresh ingredients',
+    ingredients: ['Filtered Water', 'Tea Leaves', 'Organic Cane Sugar', 'SCOBY', 'Blue Pea Flowers', 'Lemon'],
+    nutrition: {
+      serving: 'Per 100 ml',
+      energy: '18 kcal',
+      protein: '0.1 g',
+      carbohydrate: '4.5 g',
+      totalSugar: '3.8 g',
+      addedSugar: '0 g',
+      fat: '0 g',
+      sodium: '8 mg',
+    },
+    tags: ['New', 'Citrus-forward'],
+  },
+  {
+    id: 'passionfruit',
+    slug: 'passionfruit',
+    name: 'PassionFruit',
+    tagline: 'Tropical, tart, lively',
+    shortDescription:
+      'Juicy passion fruit blended into a tropical, tart kombucha.',
+    description:
+      'Juicy passion fruit blended into a tropical, tart kombucha with a lively natural fizz.',
+    size: '330ml',
+    color: '#A44CB5',
+    accent: 'coral',
+    image: '/images/products/passionfruit.jpeg',
+    imageAlt: 'Passion fruit GRAAB kombucha bottle with pineapple and fresh passion fruit',
+    ingredients: ['Filtered Water', 'Tea Leaves', 'Organic Cane Sugar', 'SCOBY', 'Passion Fruit'],
+    nutrition: {
+      serving: 'Per 100 ml',
+      energy: '18 kcal',
+      protein: '0.1 g',
+      carbohydrate: '4.5 g',
+      totalSugar: '3.8 g',
+      addedSugar: '0 g',
+      fat: '0 g',
+      sodium: '8 mg',
+    },
+    tags: ['New', 'Tropical'],
   },
 ]
 

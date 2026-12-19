@@ -4,7 +4,6 @@ import Benefits from '../components/home/Benefits'
 import WhyKombucha from '../components/home/WhyKombucha'
 import FeaturedProducts from '../components/home/FeaturedProducts'
 import BrandStory from '../components/home/BrandStory'
-import BrewingProcessPreview from '../components/home/BrewingProcessPreview'
 import TestimonialsSection from '../components/home/TestimonialsSection'
 import NewsletterCTA from '../components/home/NewsletterCTA'
 
@@ -17,11 +16,10 @@ export default function Home() {
         path="/"
       />
       <Hero />
+      <FeaturedProducts />
       <Benefits />
       <WhyKombucha />
-      <FeaturedProducts />
       <BrandStory />
-      <BrewingProcessPreview />
       <TestimonialsSection />
       <NewsletterCTA />
     </>
