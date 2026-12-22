@@ -13,6 +13,8 @@ images/
 ├── brewing/
 │   ├── graab-scoby-jars.png           → Our Story page, SCOBY/tea imagery
 │   └── graab-fermentation-tanks.png   → Brewing Process page
+├── team/
+│   └── graab-founder.jpeg             → Founder portrait on the Our Story page
 ├── products/
 │   ├── graab-flavour-triptych.png     → Blue Pea-Lemon and Gongura-Lemongrass cards
 │   ├── pineapple-kaffir-new-1.png    → Pineapple-Kaffir Leaves product photo
