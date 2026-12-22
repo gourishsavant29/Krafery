@@ -3,17 +3,8 @@ import SEO from '../components/layout/SEO'
 import { Link } from 'react-router-dom'
 import { MAX_PRODUCT_QUANTITY, useCart } from '../context/CartContext'
 
-const WHATSAPP_NUMBER = '918310942465'
-
 export default function Cart() {
   const { items, itemCount, updateQuantity, removeItem } = useCart()
-
-  const message = [
-    "Hi GRAAB! I'd like to place an order:",
-    ...items.map(({ product, quantity }) => `- ${quantity} x ${product.name} (${product.size})`),
-    'Please confirm the total price and delivery details.',
-  ].join('\n')
-  const whatsappHref = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`
 
   return (
     <>
@@ -114,19 +105,7 @@ export default function Cart() {
                   <span className="font-semibold">{itemCount} bottles</span>
                 </div>
                 <p className="mt-4 text-sm leading-relaxed text-cream-100/75">
-                  Our team will confirm your total and delivery details on WhatsApp.
-                </p>
-                <a
-                  href={whatsappHref}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-pill bg-[#25D366] px-5 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-[#1DA851]"
-                >
-                  Place order on WhatsApp
-                  <ShoppingBag size={17} aria-hidden="true" />
-                </a>
-                <p className="mt-3 text-center text-xs leading-relaxed text-cream-100/55">
-                  WhatsApp will open with your order ready. Review it and tap Send to submit.
+                  Online checkout is not available yet. Your cart is saved while you browse.
                 </p>
               </aside>
             </div>
