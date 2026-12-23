@@ -1,71 +1,52 @@
-import { useState } from 'react'
-import { Link } from 'react-router-dom'
-import { Check, ShoppingCart } from 'lucide-react'
-import { MAX_PRODUCT_QUANTITY, useCart } from '../../context/CartContext'
+import { Minus, Plus } from 'lucide-react'
+import { useCart } from '../../context/CartContext'
+import { formatINR, getUnitPrice } from '../../utils/pricing'
 
 export default function AddToCartButton({ product }) {
-  const { items, addItem } = useCart()
-  const [selectedQuantity, setSelectedQuantity] = useState(1)
-  const [addedQuantity, setAddedQuantity] = useState(0)
-  const quantityInCart =
-    items.find((item) => item.product.id === product.id)?.quantity ?? 0
-  const remaining = MAX_PRODUCT_QUANTITY - quantityInCart
-  const quantity = remaining > 0 ? Math.min(selectedQuantity, remaining) : 0
+  const { items, itemCount, addItem, updateQuantity, removeItem } = useCart()
+  const quantity = items.find((item) => item.product.id === product.id)?.quantity ?? 0
+  const displayedCount = itemCount + (quantity === 0 ? 1 : 0)
 
-  const handleAdd = () => {
-    if (quantity > 0) {
-      addItem(product, quantity)
-      setAddedQuantity(quantity)
+  const decrementQuantity = () => {
+    if (quantity <= 1) {
+      removeItem(product.id)
+      return
     }
+
+    updateQuantity(product.id, quantity - 1)
   }
 
   return (
-    <div className="flex flex-col gap-2">
-      <div className="flex items-center gap-2">
-        <label className="flex shrink-0 items-center gap-2 rounded-xl border border-ink/10 bg-white px-3 py-2.5 text-sm font-medium text-ink">
-          Qty
-          <select
-            value={quantity}
-            onChange={(event) => setSelectedQuantity(Number(event.target.value))}
-            disabled={remaining === 0}
-            aria-label={`Quantity of ${product.name}, maximum ${MAX_PRODUCT_QUANTITY}`}
-            className="bg-transparent font-semibold outline-none disabled:opacity-60"
-          >
-            {remaining === 0 ? (
-              <option value={0}>Max</option>
-            ) : (
-              Array.from({ length: remaining }, (_, index) => index + 1).map((count) => (
-                <option key={count} value={count}>
-                  {count}
-                </option>
-              ))
-            )}
-          </select>
-        </label>
+    <div className="flex items-center justify-between gap-3">
+      <div
+        role="group"
+        aria-label={`Quantity of ${product.name}`}
+        className="flex h-11 shrink-0 items-center rounded-full border border-ink/10 bg-white p-1"
+      >
         <button
           type="button"
-          onClick={handleAdd}
-          disabled={remaining === 0}
-          className="inline-flex min-w-0 flex-1 items-center justify-center gap-2 rounded-pill bg-forest-600 px-3 py-3 text-sm font-semibold text-white transition-colors hover:bg-forest-900 disabled:cursor-not-allowed disabled:bg-ink/20"
+          onClick={decrementQuantity}
+          disabled={quantity === 0}
+          aria-label={`Decrease ${product.name} quantity`}
+          className="grid h-9 w-9 place-items-center rounded-full text-ink transition-colors hover:bg-cream-100 disabled:cursor-not-allowed disabled:opacity-30"
         >
-          <ShoppingCart size={17} className="shrink-0" aria-hidden="true" />
-          <span className="whitespace-nowrap">
-            {remaining === 0 ? 'Max in cart' : 'Add to cart'}
-          </span>
+          <Minus size={15} aria-hidden="true" />
+        </button>
+        <span className="min-w-7 text-center text-sm font-semibold tabular-nums" aria-live="polite">
+          {quantity}
+        </span>
+        <button
+          type="button"
+          onClick={() => addItem(product, 1)}
+          aria-label={`Increase ${product.name} quantity`}
+          className="grid h-9 w-9 place-items-center rounded-full text-ink transition-colors hover:bg-cream-100"
+        >
+          <Plus size={15} aria-hidden="true" />
         </button>
       </div>
-      {quantityInCart > 0 && (
-        <p className="text-xs text-ink/55">
-          In cart: {quantityInCart} of {MAX_PRODUCT_QUANTITY}
-        </p>
-      )}
-      {addedQuantity > 0 && (
-        <p role="status" className="flex items-center gap-1 text-xs font-medium text-forest-700">
-          <Check size={14} aria-hidden="true" />
-          Added {addedQuantity} to your cart.{' '}
-          <Link to="/cart" className="underline">View cart</Link>
-        </p>
-      )}
+      <p className="text-right text-xs font-medium text-ink/60">
+        {formatINR(getUnitPrice(displayedCount))} / bottle
+      </p>
     </div>
   )
 }

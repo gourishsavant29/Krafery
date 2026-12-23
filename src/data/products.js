@@ -2,12 +2,12 @@ export const products = [
   {
     id: 'pineapple-makrut',
     slug: 'pineapple-makrut',
-    name: 'Pineapple -Makrut',
+    name: 'Pineapple-kaffir leaves',
     tagline: 'Bright, tropical, crisp',
     shortDescription:
-      'Bright tropical pineapple blended with aromatic makrut lime leaves.',
+      'Bright tropical pineapple blended with aromatic kaffir lime leaves.',
     description:
-      'Bright tropical pineapple blended with aromatic makrut lime leaves. Naturally fermented with live cultures for a refreshing, crisp, citrus-inspired kombucha.',
+      'Bright tropical pineapple blended with aromatic kaffir lime leaves. Naturally fermented with live cultures for a refreshing, crisp, citrus-inspired kombucha.',
     size: '330ml',
     color: '#F3C245',
     accent: 'golden',
@@ -25,7 +25,7 @@ export const products = [
       'Organic Cane Sugar',
       'SCOBY',
       'Pineapple',
-      'Makrut Lime Leaves',
+      'Kaffir Lime Leaves',
     ],
     nutrition: {
       serving: 'Per 100 ml',

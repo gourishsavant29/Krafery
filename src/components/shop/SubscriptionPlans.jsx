@@ -3,13 +3,14 @@ import { ArrowUpRight, CalendarDays, CreditCard, Package, Truck } from 'lucide-r
 import { fadeUp, viewportOnce } from '../../hooks/useScrollAnimation'
 
 const plans = [
-  { name: 'Starter', bottles: 6, price: 250, total: 1500, savings: 25 },
-  { name: 'Value', bottles: 12, price: 225, total: 2700, savings: 50 },
-  { name: 'Best Value', bottles: 24, price: 200, total: 4800, savings: 75, featured: true },
+  { name: 'Starter', bottles: 6, price: 279, total: 1674, savings: 120 },
+  { name: 'Value', bottles: 12, price: 230, total: 2760, savings: 828 },
+  { name: 'Best Value', bottles: 24, price: 210, total: 5040, savings: 2136, featured: true },
 ]
 
 const conditions = [
   { icon: CalendarDays, text: 'Flavour orders by Tuesday' },
+  { icon: Package, text: 'Delivery unlocks at 2 bottles' },
   { icon: Truck, text: 'Delivered within a week' },
   { icon: Package, text: 'Subscription cannot be clubbed' },
 ]

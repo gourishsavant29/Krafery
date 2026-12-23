@@ -1,10 +1,12 @@
 import { ArrowLeft, Minus, Plus, ShoppingBag, Trash2 } from 'lucide-react'
 import SEO from '../components/layout/SEO'
 import { Link } from 'react-router-dom'
-import { MAX_PRODUCT_QUANTITY, useCart } from '../context/CartContext'
+import { useCart } from '../context/CartContext'
+import { formatINR, getCartPricing } from '../utils/pricing'
 
 export default function Cart() {
   const { items, itemCount, updateQuantity, removeItem } = useCart()
+  const pricing = getCartPricing(items)
 
   return (
     <>
@@ -78,9 +80,8 @@ export default function Cart() {
                         <button
                           type="button"
                           onClick={() => updateQuantity(product.id, quantity + 1)}
-                          disabled={quantity >= MAX_PRODUCT_QUANTITY}
                           aria-label={`Increase ${product.name} quantity`}
-                          className="flex h-9 w-9 items-center justify-center rounded-full text-ink transition-colors hover:bg-forest-50 disabled:cursor-not-allowed disabled:opacity-30"
+                          className="flex h-9 w-9 items-center justify-center rounded-full text-ink transition-colors hover:bg-forest-50"
                         >
                           <Plus size={16} />
                         </button>
@@ -104,8 +105,28 @@ export default function Cart() {
                   <span className="text-cream-100/70">Items</span>
                   <span className="font-semibold">{itemCount} bottles</span>
                 </div>
+                <div className="mt-4 flex justify-between text-sm">
+                  <span className="text-cream-100/70">Price per bottle</span>
+                  <span className="font-semibold">{formatINR(pricing.unitPrice)}</span>
+                </div>
+                <div className="mt-3 flex justify-between border-b border-white/15 pb-4 text-sm">
+                  <span className="text-cream-100/70">Subtotal</span>
+                  <span className="font-semibold">{formatINR(pricing.total)}</span>
+                </div>
+                <p
+                  role="status"
+                  className={`mt-4 rounded-xl px-4 py-3 text-sm leading-relaxed ${
+                    pricing.deliveryUnlocked
+                      ? 'bg-white/10 text-cream-50'
+                      : 'bg-[#FFC83D] text-ink'
+                  }`}
+                >
+                  {pricing.deliveryUnlocked
+                    ? 'Delivery unlocked for your order.'
+                    : `Add ${pricing.bottlesToDelivery} more bottle to your order and unlock delivery!`}
+                </p>
                 <p className="mt-4 text-sm leading-relaxed text-cream-100/75">
-                  Online checkout is not available yet. Your cart is saved while you browse.
+                  Minimum order: 2 bottles. Online checkout is not available yet; your cart is saved while you browse.
                 </p>
               </aside>
             </div>

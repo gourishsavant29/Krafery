@@ -3,7 +3,7 @@ import { Instagram, Facebook, Mail, Phone, MapPin } from 'lucide-react'
 import Newsletter from '../ui/Newsletter'
 
 const shopLinks = [
-  { label: 'Pineapple -Makrut', to: '/shop/pineapple-makrut' },
+  { label: 'Pineapple-kaffir leaves', to: '/shop/pineapple-makrut' },
   { label: 'Hibiscus- Apple', to: '/shop/hibiscus-apple' },
   { label: 'Gongura-Lemongrass', to: '/shop/gongura-lemongrass' },
   { label: 'Bluepea-Lemon', to: '/shop/bluepea-lemon' },
