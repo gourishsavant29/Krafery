@@ -6,6 +6,16 @@ import AddToCartButton from '../components/ui/AddToCartButton'
 import SEO from '../components/layout/SEO'
 import SubscriptionPlans from '../components/shop/SubscriptionPlans'
 import { products } from '../data/products'
+import { formatINR } from '../utils/pricing'
+
+const priceTiers = [
+  { quantity: '2–3 bottles', price: 299 },
+  { quantity: 'Pack of 4', price: 280, total: 1120 },
+  { quantity: 'All 5 flavours', price: 279, total: 1395 },
+  { quantity: '6–11 bottles', price: 279 },
+  { quantity: '12–23 bottles', price: 230 },
+  { quantity: '24+ bottles', price: 210 },
+]
 
 const flavourFilters = [
   { label: 'All flavours', value: 'all' },
@@ -253,6 +263,34 @@ export default function Shop() {
                 </button>
               )
             })}
+          </div>
+
+          <div className="mt-6 rounded-2xl border border-forest-700/15 bg-white p-5 sm:p-6">
+            <div className="flex flex-col gap-1 sm:flex-row sm:items-end sm:justify-between">
+              <div>
+                <p className="text-xs font-extrabold uppercase tracking-[0.16em] text-coral-700">
+                  Better together
+                </p>
+                <h3 className="mt-1 font-heading text-xl font-bold text-ink">Bottle pricing</h3>
+              </div>
+              <p className="text-sm font-medium text-ink/60">Minimum order: 2 bottles</p>
+            </div>
+            <div className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-6">
+              {priceTiers.map((tier) => (
+                <div key={tier.quantity} className="rounded-xl bg-cream-50 p-3">
+                  <p className="text-xs font-semibold text-ink/60">{tier.quantity}</p>
+                  <p className="mt-1 font-heading text-lg font-bold text-forest-800">
+                    {formatINR(tier.price)} <span className="font-sans text-xs font-medium">/ bottle</span>
+                  </p>
+                  {tier.total && (
+                    <p className="mt-0.5 text-xs text-ink/55">{formatINR(tier.total)} total</p>
+                  )}
+                </div>
+              ))}
+            </div>
+            <p className="mt-3 text-xs leading-relaxed text-ink/55">
+              Prices update automatically with your total bottle count. Delivery unlocks at 2 bottles.
+            </p>
           </div>
 
           <motion.div layout={!reduceMotion} className="mt-7 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
